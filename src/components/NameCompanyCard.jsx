@@ -16,12 +16,6 @@ import {
   ShieldCheckIcon,
 } from "@heroicons/react/24/outline";
 
-/* --------------------------------------------------------------------------------
-   CollapsibleSection
-   - Clickable header with chevron
-   - Smooth height + opacity transition
-   - Accessible (aria-expanded / aria-controls)
---------------------------------------------------------------------------------- */
 const CollapsibleSection = ({
   id,
   title,
@@ -33,7 +27,7 @@ const CollapsibleSection = ({
 }) => {
   const [open, setOpen] = useState(initiallyOpen);
 
-  // Allow parent to control “expand/collapse all”
+  
   useEffect(() => {
     if (typeof onToggleStateChange === "function") {
       onToggleStateChange(id, open);
@@ -70,7 +64,7 @@ const CollapsibleSection = ({
         />
       </button>
 
-      {/* Content wrapper with height animation */}
+      
       <div
         id={`${id}-content`}
         className={`overflow-hidden transition-[max-height] duration-300 ease-in-out ${
@@ -89,9 +83,7 @@ const CollapsibleSection = ({
   );
 };
 
-/* --------------------------------------------------------------------------------
-   Tiny helpers
---------------------------------------------------------------------------------- */
+
 const Row = ({ label, value, bordered = true }) => (
   <li
     className={`flex justify-between items-center ${
@@ -109,14 +101,12 @@ const Pill = ({ children }) => (
   </span>
 );
 
-/* --------------------------------------------------------------------------------
-   Main Component
---------------------------------------------------------------------------------- */
+
 const NameCompanyCard = () => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // For global expand/collapse controls
+  
   const sectionIds = useMemo(
     () => [
       "sec-name-company",
@@ -179,7 +169,7 @@ const NameCompanyCard = () => {
       <p className="text-center mt-6 text-gray-600">No user data found.</p>
     );
 
-  // Destructuring user data
+  
   const {
     userId,
     billingAddress = {},
